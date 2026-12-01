@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI QA Assistant
 
-## Getting Started
+Локальное веб-приложение с AI для помощи в тестировании программного обеспечения.
 
-First, run the development server:
+Проект создан как практический эксперимент по интеграции локальной языковой модели в QA-процессы. Цель — исследовать, насколько AI может помочь в подготовке тестовой документации на основе требований.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Возможности
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Генерация тест-кейсов и чек-листов.
+- Подготовка негативных и граничных сценариев.
+- Создание черновиков баг-репортов.
+- Формирование вопросов аналитику при недостаточной детализации требований.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Технологии
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- TypeScript
+- Ollama
+- Qwen 2.5 3B
 
-## Learn More
+## Как работает приложение
 
-To learn more about Next.js, take a look at the following resources:
+Пользователь вводит требования и выбирает тип результата. Next.js API Route отправляет запрос локальной модели через Ollama. Полученный ответ отображается в интерфейсе.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Модель работает локально, без платного API-ключа.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Локальный запуск
 
-## Deploy on Vercel
+**Требования:** Node.js, npm и Ollama.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Установить модель:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   ollama pull qwen2.5:3b
+   ```
+
+2. Установить зависимости:
+
+   ```bash
+   npm install
+   ```
+
+3. Запустить приложение:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Открыть http://localhost:3000
+
+Ollama должна быть запущена и доступна по адресу `http://127.0.0.1:11434`.
+
+## Ограничения
+
+Проект находится в активной разработке (MVP).
+
+- Качество результата зависит от используемой модели.
+- Модель может добавлять детали, отсутствующие в требованиях.
+- Результаты необходимо проверять вручную перед использованием в рабочей документации.
+- Автоматическая программная проверка покрытия требований пока не реализована.
+
+## Планы развития
+
+- Улучшение качества генерации тест-кейсов.
+- Добавление программной проверки покрытия требований.
+- Повышение точности обработки неоднозначных требований.
+- Улучшение интерфейса.
+
+## Статус
+
+MVP. Проект развивается и используется для изучения практического применения локальных LLM в QA.
